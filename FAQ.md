@@ -1,7 +1,7 @@
 ### Do we need Trusted Types when we have a CSP?
 Most likely - yes.
 
-The main difference between is in that CSP is fundamentally an exploit mitigation: It does not *remove* the underlying bug from the code (e.g. injection of unsanitized untrusted data into HTML markup), but rather attempts to prevent its exploitation. Depending on the nature of the specific injection, there can still be security issues (see http://lcamtuf.coredump.cx/postxss/; this is probably more relevant wrt server-side injection, but fundamentally the point stands).
+The main difference between Trusted Types and CSP is in that CSP is fundamentally an exploit mitigation: It does not *remove* the underlying bug from the code (e.g. injection of unsanitized untrusted data into HTML markup), but rather attempts to prevent its exploitation. Depending on the nature of the specific injection, there can still be security issues (see http://lcamtuf.coredump.cx/postxss/; this is probably more relevant wrt server-side injection, but fundamentally the point stands).
 
 Aside from this fundamental issue, there are strong indications that it's fairly difficult to apply CSP correctly in practice, https://research.google.com/pubs/pub45542.
 
