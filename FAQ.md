@@ -16,7 +16,7 @@ See also [#116](https://github.com/WICG/trusted-types/issues/116)
 ### Do Trusted Types prevent DOM XSS?
 In principle - no; in practice - yes.
 
-Trusted Types aim to lock down the insecure-by-default parts of the DOM API, that end up causing DOM XSS bugs for web applications out there. Additionally it allows to design applications in a way that isolates the security-relevant code into an orders-of-magnitude smalller, reviewable and controllable fragments. While it is possible that those (user-defined) functions are insecure and introduce DOM XSS, the task of preventing, detecing and fixing them becomes managable, even for very large applications. And *this* is what may in practice prevent DOM XSS.
+Trusted Types aim to lock down the insecure-by-default parts of the DOM API, that end up causing DOM XSS bugs for web applications out there. Additionally it allows to design applications in a way that isolates the security-relevant code into an orders-of-magnitude smalller, reviewable and controllable fragments. While it is possible that those (user-defined) functions are insecure and introduce DOM XSS, the task of preventing, detecing and fixing them becomes manageable, even for very large applications. And *this* is what may in practice prevent DOM XSS.
 
 ### Why 'Trusted' and not 'Safe'?
 
