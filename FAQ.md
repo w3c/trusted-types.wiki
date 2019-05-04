@@ -2,7 +2,7 @@
 
 You can start using the API implemented in browsers based on Chromium (it's already available in Chrome stable). Check the [instructions](https://developers.google.com/web/updates/2019/02/trusted-types#get-started). For non-Chromium browsers like Firefox or Safari, [use the polyfill](https://github.com/WICG/trusted-types#browsers).
 
-### Do we need Trusted Types when we have a Content Security Policy?
+### Do I need Trusted Types when we have a Content Security Policy?
 Most likely - yes.
 
 The main difference between Trusted Types and [Content Security Policy](https://www.w3.org/TR/CSP3/) (CSP) is in that CSP is an exploit mitigation - it addresses *symptoms* of the vulnerability. It does not remove the underlying bug from the code (e.g. injection of unsanitized untrusted data into HTML markup), but rather attempts to prevent its exploitation. Depending on the nature of the specific injection, there can still be security issues (see http://lcamtuf.coredump.cx/postxss/).
