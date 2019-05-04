@@ -1,17 +1,15 @@
-### Do we need Trusted Types when we have a CSP?
+### Do we need Trusted Types when we have a Content Security Policy?
 Most likely - yes.
 
-The main difference between Trusted Types and CSP is in that CSP is fundamentally an exploit mitigation - it addresses *symptoms* of the vulnerability. It does not remove the underlying bug from the code (e.g. injection of unsanitized untrusted data into HTML markup), but rather attempts to prevent its exploitation. Depending on the nature of the specific injection, there can still be security issues (see http://lcamtuf.coredump.cx/postxss/; this is probably more relevant wrt server-side injection, but fundamentally the point stands).
+The main difference between Trusted Types and [Content Security Policy](https://www.w3.org/TR/CSP3/) (CSP) is in that CSP is an exploit mitigation - it addresses *symptoms* of the vulnerability. It does not remove the underlying bug from the code (e.g. injection of unsanitized untrusted data into HTML markup), but rather attempts to prevent its exploitation. Depending on the nature of the specific injection, there can still be security issues (see http://lcamtuf.coredump.cx/postxss/).
 
-Aside from this fundamental issue, there are strong indications that it's fairly difficult to apply CSP correctly in practice, https://research.google.com/pubs/pub45542.
+Trusted Types on the other hand addresses the *root cause*. They help developers build applications that are fundamentally free of underlying injection bugs to a high degree of confidence.
 
-In addition, many web frameworks introduce "script gadgets" which permit a HTML injection vulnerability to turn into XSS even with CSP in place (see https://github.com/google/security-research-pocs/tree/master/script-gadgets).
+That said, CSP is a valuable complementary mitigation. For example, Trusted Types can not address server-side injections (reflected / stored XSS), but CSP targets those as well. Given a web framework that helps with setting up and maintaining policies, it's very little effort to deploy, and there's really no reason not to use it in addition to Trusted Types. 
 
-Types on the other hand are a tool that addresses the *root cause*. It helps developers build applications that are fundamentally free of underlying injection bugs to a high degree of confidence.
+Note that it is easy to deploy a CSP that ends up being ineffective (see e.g. [CSP Is Dead, Long Live CSP whitepaper](https://research.google.com/pubs/pub45542) or [script gadgets research](https://github.com/google/security-research-pocs/tree/master/script-gadgets)). Please follow the most up-to-date recommendations from [this presentation](https://speakerdeck.com/lweichselbaum/csp-a-successful-mess-between-hardening-and-mitigation) if you want to add CSP to your application.
 
-That said, CSP is nevertheless a valuable complementary mitigation. Given a web framework that helps with setting up and maintaining policies, it's very little effort to deploy, and there's really no reason not to use it in addition to Trusted Types. Additionally - Trusted Types can not address server-side injection bugs, but CSP targets those as well.
-
-See also [#116](https://github.com/WICG/trusted-types/issues/116)
+See also [#116](https://github.com/WICG/trusted-types/issues/116).
 
 ### Do Trusted Types prevent DOM XSS?
 In principle - no; in practice - yes.
