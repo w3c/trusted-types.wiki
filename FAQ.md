@@ -1,3 +1,7 @@
+### How to start using Trusted Types?
+
+You can start using the API implemented in browsers based on Chromium (it's already available in Chrome stable). Check the [instructions](https://developers.google.com/web/updates/2019/02/trusted-types#get-started). For non-Chromium browsers like Firefox or Safari, [use the polyfill](https://github.com/WICG/trusted-types#browsers).
+
 ### Do we need Trusted Types when we have a Content Security Policy?
 Most likely - yes.
 
