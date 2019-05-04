@@ -6,5 +6,5 @@ Below are materials from the conference talks about Trusted Types:
   * [slides](https://www.slideshare.net/kkotowicz/trusted-types-w3c-tpac-2018)
 * LocoMocoSec 2019:
   * [slides](https://www.slideshare.net/kkotowicz/trusted-types-and-the-end-of-dom-xss)
-  * [demo 1: default policy, DOM Purify](http://bit.ly/trusted-types-demo1)
-  * [demo 2: Angular application, compile-time checks](http://bit.ly/trusted-types-demo2)
+  * [demo 1: default policy, sanitizing everything with DOMPurify](http://bit.ly/trusted-types-demo1)
+  * [demo 2: Angular application, jQuery, compile-time checks](http://bit.ly/trusted-types-demo2)
