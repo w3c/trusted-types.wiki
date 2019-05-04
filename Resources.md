@@ -2,7 +2,7 @@
 
 Below are materials from the conference talks about Trusted Types:
 
-* W3C TPAC 2018
+* W3C TPAC 2018:
   * [slides](https://www.slideshare.net/kkotowicz/trusted-types-w3c-tpac-2018)
 * LocoMocoSec 2019:
   * [slides](https://www.slideshare.net/kkotowicz/trusted-types-and-the-end-of-dom-xss)
