@@ -11,3 +11,5 @@ Below are materials from the conference talks about Trusted Types:
   * [video](https://www.youtube.com/watch?v=po6GumtHRmU)
   * [demo 1: default policy, sanitizing everything with DOMPurify](http://bit.ly/trusted-types-demo1)
   * [demo 2: Angular application, jQuery, compile-time checks](http://bit.ly/trusted-types-demo2)
+* OWASP AppSec Global Israel 2019
+  * [slides](https://www.slideshare.net/mikevsamuel/trusted-types-endtoend-injection-safety-at-scale)
