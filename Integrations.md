@@ -1,8 +1,11 @@
 Here we list the open source projects we know of that already integrate with Trusted Types. We also link to the respective code commits to guide future integrations. 
 
+* [lit-html](https://lit-html.polymer-project.org/): [Pull Request](https://github.com/Polymer/lit-html/pull/970). Uses `lit-html` as a policy name.
+* [React (WIP)](https://reactjs.org/): PRs for [client-side](https://github.com/facebook/react/pull/16157) and [SSR](https://github.com/facebook/react/pull/16555)
+* [VueJS (WIP)](https://vuejs.org/): [Pull request](https://github.com/vuejs/vue/pull/10491)
+* [Angular (WIP)](https://angular.io/): [Pull request](https://github.com/angular/angular/pull/32353)
 * [DOMPurify](https://github.com/cure53/DOMPurify): [Pull request](https://github.com/cure53/DOMPurify/pull/310)
 * [Closure library](https://github.com/google/closure-library): Compile with `--define goog.TRUSTED_TYPES_POLICY_NAME=myPolicyName`  to enable the support. [Commits](https://github.com/google/closure-library/search?q=trusted_types&unscoped_q=trusted_types&type=Commits)
-* Angular (WIP): [sample integration](https://github.com/angular/angular/compare/master...koto:trusted-types). 
 * [Safe Pug templates](https://www.npmjs.com/package/pug-plugin-trusted-types)
 * TypeScript type annotations via [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/trusted-types). Use via `npm install --save @types/trusted-types`
 
