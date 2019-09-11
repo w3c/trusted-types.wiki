@@ -4,6 +4,7 @@ Here we list the open source projects we know of that already integrate with Tru
 * [React (WIP)](https://reactjs.org/): PRs for [client-side](https://github.com/facebook/react/pull/16157) and [SSR](https://github.com/facebook/react/pull/16555)
 * [VueJS (WIP)](https://vuejs.org/): [Pull request](https://github.com/vuejs/vue/pull/10491)
 * [Angular (WIP)](https://angular.io/): [Pull request](https://github.com/angular/angular/pull/32353)
+* [Webpack (WIP)](): [Pull request](https://github.com/webpack/webpack/pull/9426).
 * [DOMPurify](https://github.com/cure53/DOMPurify): [Pull request](https://github.com/cure53/DOMPurify/pull/310)
 * [Closure library](https://github.com/google/closure-library): Compile with `--define goog.TRUSTED_TYPES_POLICY_NAME=myPolicyName`  to enable the support. [Commits](https://github.com/google/closure-library/search?q=trusted_types&unscoped_q=trusted_types&type=Commits)
 * [Safe Pug templates](https://www.npmjs.com/package/pug-plugin-trusted-types)
