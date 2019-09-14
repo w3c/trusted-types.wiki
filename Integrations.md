@@ -5,7 +5,7 @@ Here we list the open source projects we know of that already integrate with Tru
 * [VueJS (WIP)](https://vuejs.org/): [Pull request](https://github.com/vuejs/vue/pull/10491)
 * [Angular (WIP)](https://angular.io/): [Pull request](https://github.com/angular/angular/pull/32353)
 * [Webpack (WIP)](https://webpack.js.org/): PR for [hot update](https://github.com/webpack/webpack/pull/9426).
-* [DOMPurify](https://github.com/cure53/DOMPurify): [Pull request](https://github.com/cure53/DOMPurify/pull/310)
+* [DOMPurify](https://github.com/cure53/DOMPurify): [Pull request](https://github.com/cure53/DOMPurify/pull/310). Use version >= 2.0.0 and `RETURN_TRUSTED_TYPE` config setting. 
 * [Karma](http://karma-runner.github.io/latest/index.html): [Pull request](https://github.com/karma-runner/karma/pull/3360)
 * [Karma-jasmine-html-reporter](https://github.com/dfederm/karma-jasmine-html-reporter): [PR](https://github.com/dfederm/karma-jasmine-html-reporter/pull/32)
 * [Closure library](https://github.com/google/closure-library): Compile with `--define goog.TRUSTED_TYPES_POLICY_NAME=myPolicyName`  to enable the support. [Commits](https://github.com/google/closure-library/search?q=trusted_types&unscoped_q=trusted_types&type=Commits)
