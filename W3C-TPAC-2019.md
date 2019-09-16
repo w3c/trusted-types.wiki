@@ -157,5 +157,5 @@ trustedTypes.getAttributeType('img', 'alt')      // null
 * Working reference implementation, polyfill
 * Existing integrations demonstrate feasibility
 * Pilots demonstrate value to site operators
-* Intent to migrate: github.com/WICG/trusted-types/issues/215
+* Intent to migrate: http://github.com/WICG/trusted-types/issues/215
 * WICG ⇒ W3C ?
