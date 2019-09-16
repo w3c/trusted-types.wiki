@@ -3,10 +3,13 @@
 https://github.com/WICG/trusted-types
 
 * A browser API to address DOM XSS
-* Produce safe values for the DOM XSS injection sinks via policies
-* Guard creation of policies via HTTP Response headers
+* Produce safe values for the DOM XSS injection sinks via policies. This reduces the number of dangerous sinks to `trustedTypes.createPolicy`.
+* Guard creation of policies (which policies can the application create?) and the enforcement at sinks via HTTP Response headers
 
 ```javascript
+const myPolicy = trustedTypes.createPolicy('my-policy', {
+  createHTML: (s) => { /* security sensitive code here, e.g. call mySanitizer */ }
+});
 document.body.innerHTML = myPolicy.createHTML(location.hash);
 // Running mySanitizer…
 ```
@@ -16,6 +19,7 @@ document.body.innerHTML = location.hash
 // TypeError: HTMLBodyElement.innerHTML requires TrustedHTML assignment.
 // Dispatches a securitypolicyviolation event.
 ```
+* The 'default' policy is called implicitly if a string reaches a sink ("last resort" policy).
 
 ## Piloting in Google applications
 
