@@ -30,7 +30,7 @@ Instrumenting Closure Safe Types to wrap over Trusted Types. This rolled out for
 
 ### Outcomes
 
-* "We use (TT-compliant) Safe Types, and have safeguards for that"
+* "We use (TT-compliant) Safe Types, and have safeguards for that" challenged
 * A lot of violations for TrustedURLs (img.src, a.href, iframe.src)
 * Uncovered badness and anti-patterns
   * Custom script loaders we didn't know about
