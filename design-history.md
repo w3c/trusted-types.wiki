@@ -240,9 +240,10 @@ be HTML, then the author could always just escape then sanitize.
 
 
 Worse, it requires the HTML template to embed knowledge about
-whether `userName` is HTML or plain text.  If it didn't,
-then an auto-escaping template language might render a sparkly
-user-name `"I &lt;3 ponies!"` as &ldquo;I &amp;amp;lt;3 ponies!&rdquo;
+whether `userName` is HTML or plain text.  If it didn't, then
+a sparkly user-name `"I &lt;3 ponies!"` might get re-escaped
+by the auto-escaper causing the end-user to see &ldquo;I \&lt;3
+ponies!&rdquo; instead of &ldquo;I \<3 ponies!&rdquo;
 If the template gets that assumption wrong then it is vulnerable to XSS;
 without trustedness being part of a value, developers get pulled in both
 directions by tradeoffs between visible cosmetic bugs, and mostly
