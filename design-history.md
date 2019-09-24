@@ -98,9 +98,7 @@ One intuitions about XSS and other injection attacks is that the
 root cause is a type error.
 
 
-
-<img class="figure" src="./assets/history-code-snippet-1.png"
-     title="element.innerHTML = '&lt;div class=&quot;foo&quot;&gt;' + str + '&lt;/div&gt;';">
+[[https://github.com/mikesamuel/trusted-types/blob/design-history/assets/history-code-snippet-1.png|alt=element.innerHTML = \'\<div class=\"foo\"\>\' + str + \'\</div\>\';]]
 
 
 
@@ -110,11 +108,7 @@ they contain.
 
 
 
-<img class="figure" src="./assets/history-code-snippet-2.png"
-     title="same code snippet but arrows identify innerHTML and quoted strings have
-            type string&lt;HTML&gt; while the variable str is a string with
-            unknown content.  An error message shows that concatenating HTML and
-            unknown content does not produce HTML.">
+[[https://github.com/mikesamuel/trusted-types/blob/design-history/assets/history-code-snippet-2.png|alt=same code snippet but arrows identify innerHTML and quoted strings have type string&lt;HTML&gt; while the variable str is a string with unknown content.  An error message shows that concatenating HTML and unknown content does not produce HTML.]]
 
 
 
@@ -355,11 +349,7 @@ of code that we have carefully checked.  Let's consider what we have
 to do to check questions of the form &ldquo;is this safe?&rdquo;:
 
 
-
-<img class="figure" src="./assets/is-safe-diagram-1.png"
-     title="Three JavaScript functions, f, g, and h.  H calls g
-     which calls f which assigns innerHTML.  A comment in f, asks
-     &quot;is this safe?&quot;">
+[[https://github.com/mikesamuel/trusted-types/blob/design-history/assets/is-safe-diagram-1.png|alt=Three JavaScript functions, f, g, and h.  H calls g which calls f which assigns innerHTML.  A comment in f, asks &quot;is this safe?&quot;]]
 
 
 
@@ -367,12 +357,7 @@ To know whether it's safe to assign `x` to .innerHTML we
 need to figure out where `x` comes from.
 
 
-
-<img class="figure" src="./assets/is-safe-diagram-2.png"
-     title="arrows between f, g, and h show the flow of arguments to
-     innerHTML.  Comment notes that this analysis is flow-sensitive
-     and unbounded.  Takeaway: Safety of f is tightly coupled with
-     its present, and future callers.">
+[[https://github.com/mikesamuel/trusted-types/blob/design-history/assets/is-safe-diagram-2.png|alt=arrows between f, g, and h show the flow of arguments to innerHTML.  Comment notes that this analysis is flow-sensitive and unbounded.]]
 
 
 
