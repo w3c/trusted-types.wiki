@@ -482,5 +482,5 @@ application-specific code.
 [csp efficacy]: https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/45542.pdf
 [csp recommendations]: https://csp.withgoogle.com/docs/strict-csp.html
 [node vm module]: https://nodejs.org/api/vm.html
-[V7 code source_url]: https://chromium.googlesource.com/v8/v8/+/refs/tags/7.9.68/src/objects/script.h#101
+[V8 code source_url]: https://chromium.googlesource.com/v8/v8/+/refs/tags/7.9.68/src/objects/script.h#101
 [Promise.denodify]: https://github.com/then/promise/blob/d980ed01b7a383bfec416c96095e2f40fd18ab34/src/node-extensions.js#L28-L48
