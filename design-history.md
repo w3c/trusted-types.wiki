@@ -1,4 +1,5 @@
 # Lessons learned trying to put `eval` back in the bottle
+###### <small>by [@mikesamuel](/mikesamuel) (Google Security Engineering)</small>
 
 Trusted Types protects web applications from remote code execution by
 keeping attacker-controlled strings away from powerful web APIs like
