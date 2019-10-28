@@ -1,7 +1,12 @@
 Here we list the open source projects we know of that already integrate with Trusted Types. We also link to the respective code commits to guide future integrations. 
 
 * [lit-html](https://lit-html.polymer-project.org/): [Pull Request](https://github.com/Polymer/lit-html/pull/970). Uses `lit-html` as a policy name.
-* [React (WIP)](https://reactjs.org/): PRs for [client-side](https://github.com/facebook/react/pull/16157) and [SSR](https://github.com/facebook/react/pull/16555)
+* [React](https://reactjs.org/): PRs for [client-side](https://github.com/facebook/react/pull/16157) and [SSR](https://github.com/facebook/react/pull/16555). 
+
+  Usage: 
+   1.  [Clone & setup](https://reactjs.org/docs/how-to-contribute.html#development-workflow) React
+   2. `enableTrustedTypesIntegration = true` in `ReactFeatureFlags.js`
+   3. `yarn build react/index,react-dom/index --type=UMD`
 * [VueJS (WIP)](https://vuejs.org/): [Pull request](https://github.com/vuejs/vue/pull/10491)
 * [Angular (WIP)](https://angular.io/): [Pull request](https://github.com/angular/angular/pull/32353)
 * [Webpack (WIP)](https://webpack.js.org/): PR for [hot update](https://github.com/webpack/webpack/pull/9426).
