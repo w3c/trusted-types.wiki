@@ -26,11 +26,13 @@ Trusted in this context signifies the fact that the application author is confid
 
 ### Why not sanitize every value written to the DOM instead?
 
-It's commonly thought that DOM-based XSS can be comprehensively addressed by providing a built-in sanitizer for risky values (e.g. HTML snippets). The reasoning is - if all values are sanitized, XSS can't happen. 
+It's commonly thought that DOM-based XSS can be comprehensively addressed by providing a built-in sanitizer for risky values (e.g. HTML snippets). The reasoning is - if values are sanitized, XSS can't happen. 
 
-The requirement for such built-in sanitizer is that all the sinks need to call it. If the browser does not enforce that, the most common source of security bugs - ommision of calling security rules - remains unaddressed. 
+Good sanitizers in JavaScript libraries already exist, and we still struggle with XSS. Some of the bugs are beacuse of rare bypasses for the sanitizers, but according to Google's data these account for vast minority of the root causes of XSSes. In fact, most of the times, the developers simply don't sanitize the user data at all when using them with risky APIs. So even a perfect, bug-free-sanitizer would not address most of the DOM XSS problems. 
 
-However, even when a browser enforces sanitization, we're still left with a problem: web applications legimately use patterns that would be blocked by a naive sanitizer. For example, many applications load scripts dynamically, and some use inline event handlers - or `eval()`. SOme applications want to sanitize data not only for DOM XSS prevention, but also to e.g. prevent DOM Clobbering. So every sanitizer needs to be configured for a given web application anyhow, as there needs to be an allowed way of e.g. doing dynamic script loading - and such configuration hooks must exist. Judging from existing sanitizers - the configuration options [tend to grow](https://github.com/cure53/DOMPurify#can-i-configure-dompurify).  
+The actual requirement is that the sanitizer - for example a built-in one - is called implicitly on all the sinks. If the browser does not enforce that, the most common source of security bugs - ommision of calling security rules - remains unaddressed. 
+
+However, even when a browser enforces sanitization, we're still left with a problem: web applications legimately use patterns that would be blocked by a naive sanitizer. For example, many applications load scripts dynamically, and some use inline event handlers - or `eval()`. Some applications want to sanitize data not only for DOM XSS prevention, but also to e.g. prevent [DOM Clobbering](https://portswigger.net/research/dom-clobbering-strikes-back). So every sanitizer needs to be configured for a given web application anyhow, as there needs to be an allowed way of e.g. doing dynamic script loading - and such configuration hooks must exist. Judging from existing sanitizers - the configuration options [tend to grow](https://github.com/cure53/DOMPurify#can-i-configure-dompurify).  
 
 Additionally, if the sanitizer is *always* called by the browser, it has to be one monolithic sanitizer. The complexity of rules of such sanitizer tends to grow linearly with the application. Moreover, the sanitizer behavior needs to be consistent over time as developers expect Web APIs to be stable. What follows is that it becomes tricky to even fix some bypass bugs in the built-in sanitizer, as the code change may cause existing applications to break.
 
@@ -52,3 +54,19 @@ trustedTypes.createPolicy('default', {
 ```
 
 does exactly that. 
+
+### Why do you need policies? It makes the API more complex.
+
+Initially, Trusted Types did not have a concept of the policies - one could instantiate a `TrustedHTML` value by simply calling a static function. We belive policies are an improvement over that, even though it makes the API shape more complex. 
+
+ - Policies add an **effective security control point**. The application owners may lock down their application by guarding policy creation. It's much more feasible to inspect and review one or two places in the application where the policy with their rules are created, rather than every place that creates a type instance that will end up in an XSS sink. In other words, grepping for `new TrustedHTML` is only a mild improvement over grepping for `.innerHTML`, as there would be 100s of such places. 
+- Policy creation can be centrally controlled: For example, `Content-Security-Policy: trusted-types libfoo libbar` heaeder says "I'm OK ith the policies that `libfoo` and `libbar` create, but I want no other". We weren't able to come up wih an alternative, sensible browser API that centrally limits how each instance of a type is created.
+ - Policies allow for rules, and the API suggests to the developers the importance of providing the security rules that match their application (where do we load the scripts from? Do we allow eval?). The rules may be different, or even insecure, but they have to be explicitly provided, allowing the security folks to analyze them (and, perhaps, scream in pain).
+ - Policy objects serve as capabilities to create types, allowing the application owners to limit where the types get created at all. For example, certain policies may be used only within a certain module, when exposing them globally would be insecure.
+
+```javascript
+const policy = trustedTypes.createPolicy('foo, {createHTML: s => /* insecure! */ s });
+
+export const BOOTSTRAP_HTML = policy.createHTML(
+    '<application-template><script>bootstrap();</script></application-template>');
+```
