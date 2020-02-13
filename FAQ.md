@@ -59,12 +59,13 @@ does exactly that.
 
 ### Why do you need policies? It makes the API more complex.
 
-Initially, Trusted Types did not have a concept of the policies - one could instantiate a `TrustedHTML` value by simply calling a static function. We belive policies are an improvement over that, even though it makes the API shape more complex. 
+Initially, Trusted Types did not have a concept of the policies - one could instantiate a `TrustedHTML` value by simply calling a static function. We believe policies are an improvement over that, even though it makes the API shape more complex.
 
  - Policies add an **effective security control point**. The application owners may lock down their application by guarding policy creation. It's much more feasible to inspect and review one or two places in the application where the policy with their rules are created, rather than every place that creates a type instance that will end up in an XSS sink. In other words, grepping for `new TrustedHTML` is only a mild improvement over grepping for `.innerHTML`, as there would be 100s of such places. 
 - Policy creation can be centrally controlled: For example, `Content-Security-Policy: trusted-types libfoo libbar` heaeder says "I'm OK ith the policies that `libfoo` and `libbar` create, but I want no other". We weren't able to come up wih an alternative, sensible browser API that centrally limits how each instance of a type is created.
- - Policies allow for rules, and the API suggests to the developers the importance of providing the security rules that match their application (where do we load the scripts from? Do we allow eval?). The rules may be different, or even insecure, but they have to be explicitly provided, allowing the security folks to analyze them (and, perhaps, scream in pain).
+ - Policies allow the developers to specify the sanitization rules - in fact, it forces them to explain in code the security rules governing their their application (where do we load the scripts from? Do we allow eval?). The rules may be different, or even insecure, but they have to be explicitly provided, allowing the security folks to analyze them (and, perhaps, scream in pain).
  - Policy objects serve as capabilities to create types, allowing the application owners to limit where the types get created at all. For example, certain policies may be used only within a certain module, when exposing them globally would be insecure.
+- Policies allow for controlled delegation of security decisions. Nearly all applications - even small ones - have dependencies that authors cannot or should not gratuitously rewrite. Oftentimes, those dependencies require different sanitization strategies. Creating additional policies and handing them to other code parts allow a page to delegate sanitization, without loosing control over the overall security policy.
 
 ```javascript
 const policy = trustedTypes.createPolicy('foo, {createHTML: s => /* insecure! */ s });
@@ -72,3 +73,5 @@ const policy = trustedTypes.createPolicy('foo, {createHTML: s => /* insecure! */
 export const BOOTSTRAP_HTML = policy.createHTML(
     '<application-template><script>bootstrap();</script></application-template>');
 ```
+
+The amount of complexity added by policies is rather minimal: There's one accessor (`trustedTypes`) as the entry point, and `createPolicy` as the singular entry point to creating them. The complexity can always be removed in user libraries, whereas adding neccessary granularity to an API that doesn't provide it is hard. 
