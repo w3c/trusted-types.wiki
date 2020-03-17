@@ -6,6 +6,9 @@ Below are materials from the conference talks about Trusted Types:
   * [slides 1](https://tinyurl.com/isaca-slides-2) [slides 2](https://tinyurl.com/isaca-slides-2)
 * OWASP AppSec DC
   * [slides](https://docs.google.com/presentation/d/e/2PACX-1vSJrsX00tZKcu5z3opNlywchHaxa8ytOapDxgJsd0U7goOBWuSWW_1OKhFObKnyn4dwREg_wQdKf5Az/pub?start=false&loop=false&delayms=60000&slide=id.p)
+* Google I/O 2019
+  * [video](https://youtu.be/DDtM9caQ97I?t=1258)
+  * [slides](https://speakerdeck.com/lweichselbaum/o-securing-web-apps-with-modern-platform-features)
 * JSNation Amsterdam 2019
   * [video](https://www.youtube.com/watch?v=1KQngEZ8qH4)
 * OWASP AppSec Global Israel 2019
