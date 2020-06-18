@@ -2,6 +2,8 @@
 
 Below are materials from the conference talks about Trusted Types:
 
+* Node+JS interactive 2019
+  * [video](https://www.youtube.com/watch?v=TgilzlNHFz8)
 * ISACA NY
   * [slides 1](https://tinyurl.com/isaca-slides-2) [slides 2](https://tinyurl.com/isaca-slides-2)
 * OWASP AppSec DC
