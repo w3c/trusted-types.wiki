@@ -21,6 +21,7 @@ Here we list the open source projects we know of that already integrate with Tru
    3. `yarn build react/index,react-dom/index --type=UMD`
 
   Planned release in 1.8 (https://github.com/facebook/react/pull/17773#issuecomment-671289277), with most of the changes making it into 17.1 (https://github.com/facebook/react/issues/19587#issuecomment-671902201)
+* [VS Code](https://github.com/microsoft/vscode): [bug](https://github.com/microsoft/vscode/issues/103699)
 * [VueJS](https://vuejs.org/): [Pull request](https://github.com/vuejs/vue/pull/10491)
 * [Angular](https://angular.io/): [Pull request](https://github.com/angular/angular/pull/32353). Integration on the [roadmap](https://angular.io/guide/roadmap#support-native-trusted-types-in-angular)
 * [Webpack](https://webpack.js.org/): PR for [hot update](https://github.com/webpack/webpack/pull/9426).
