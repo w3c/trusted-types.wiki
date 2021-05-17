@@ -3,6 +3,7 @@ Here we list the open source projects we know of that already integrate with Tru
 ## Complete
 
 * [lit-html](https://lit-html.polymer-project.org/): Supported in [1.3.0](https://lit-html.polymer-project.org/guide/release-notes/1.3.0.html). Uses `lit-html` as a policy name.
+* [webpack](https://webpack.js.org/): Supported in Webpack 5 - use [output.trustedTypes](https://webpack.js.org/configuration/output/#outputtrustedtypes) config option.
 * [DOMPurify](https://github.com/cure53/DOMPurify): Supported in 2.0.0 - [Pull request](https://github.com/cure53/DOMPurify/pull/310). Use `RETURN_TRUSTED_TYPE` config setting. 
 * [Karma](http://karma-runner.github.io/latest/index.html): Supported in 4.4.0 - [Pull request](https://github.com/karma-runner/karma/pull/3360)
 * [Karma-jasmine-html-reporter](https://github.com/dfederm/karma-jasmine-html-reporter): [PR](https://github.com/dfederm/karma-jasmine-html-reporter/pull/32)
