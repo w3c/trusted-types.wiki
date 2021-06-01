@@ -75,3 +75,22 @@ export const BOOTSTRAP_HTML = policy.createHTML(
 ```
 
 The amount of complexity added by policies is rather minimal: There's one accessor (`trustedTypes`) as the entry point, and `createPolicy` as the singular entry point to creating them. The complexity can always be removed in user libraries, whereas adding neccessary granularity to an API that doesn't provide it is hard. 
+
+### Do Trusted Types address DOM XSS only in browsers supporting Trusted Types?
+
+There are two parts to TT:
+
+1. the **JavaScript API** (e.g. [`trustedTypes.createPolicy`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/createPolicy) function), and 
+2. the **enforcement via CSP** ([`require-trusted-types-for`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/require-trusted-types-for) directive).
+
+A surprising feature of Trusted Types (TT) - in sharp contrast from other XSS mitigations - is that **you might get their benefit even in browsers that don't support Trusted Types**. 
+The reason is that TT enforcement (via CSP header) **forces you to change the code of the website** to use the JavaScript API and create a Trusted Type instead of a string (and, e.g. perform appropriate data sanitization). So, in the end, if your application is fully TT *compliant* (i.e. it doesn't cause TT violations in TT-supporting browser), there are no data flows taking a string user input, and passing it to the sink without going through the TT policies. 
+
+To make sure that the same sanitization logic takes place in all browsers, you just have to make sure that there is at least a mock support for `trustedTypes.createPolicy`. This can be achieved by using the [api_only polyfill](https://github.com/w3c/webappsec-trusted-types#browsers) or the [tinyfill](https://github.com/w3c/webappsec-trusted-types#tinyfill). After that, **all string data ending up in DOM injection sinks flows through the TT policy rules you created** - and *this* is what addresses DOM XSS. The CSP enforcement is just asserting that your "TT coverage" is full.
+
+There's a couple of caveats here:
+* This approach doesn't work if you are using a [default policy](https://w3c.github.io/webappsec-trusted-types/dist/spec/#default-policy-hdr). This behaviour has to be [fully polyfilled](https://github.com/w3c/webappsec-trusted-types#browsers) to reap its benefits.
+* This approach doesn't cover guarding which policies can be created in your application (the [`trusted-types`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/trusted-types) directive). 
+* Browser-specific code that interacts with DOM may still introduce DOM XSS (its TT violations might not have been detected when migrating the application to TT)
+
+
