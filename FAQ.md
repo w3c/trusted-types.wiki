@@ -92,6 +92,4 @@ There's a couple of caveats here:
 * This doesn't work if you are using a [default policy](https://w3c.github.io/webappsec-trusted-types/dist/spec/#default-policy-hdr). This behaviour has to be [fully polyfilled](https://github.com/w3c/webappsec-trusted-types#browsers) to reap its benefits.
 * This doesn't cover `javascript:` URL blocking, which TT enable by default. CSP with a `script-src` without `unsafe-inline` keyword can be used for that purpose.
 * This doesn't cover guarding which policies can be created in your application (the [`trusted-types`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/trusted-types) directive). 
-* Browser-specific code that interacts with DOM may still introduce DOM XSS (its TT violations might not have been detected when migrating the application to TT)
-
-
+* Browser-specific code that interacts with DOM may still introduce DOM XSS. TT violations in this code might not have been detected when migrating the application to TT.
