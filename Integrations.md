@@ -26,7 +26,6 @@ Here we list the open source projects we know of that already integrate with Tru
 * [VS Code](https://github.com/microsoft/vscode): [bug](https://github.com/microsoft/vscode/issues/103699)
 * [jQuery](https://jquery.com): [bug](https://github.com/jquery/jquery/issues/4409)
 * [VueJS](https://vuejs.org/): [Pull request](https://github.com/vuejs/vue/pull/10491)
-* [Webpack](https://webpack.js.org/): PR for [hot update](https://github.com/webpack/webpack/pull/9426).
 * [Next.js](https://nextjs.org/): [bug](https://github.com/vercel/next.js/issues/13228)
 
 Using Trusted Types in your projects? [Let us know](Contact)!
