@@ -1,3 +1,7 @@
+## Documents
+
+* [Trusted Types - mid 2021 report](https://docs.google.com/document/d/1m91JZWKAGOR3jQoicMVE9Ydcq79gM2BetcRIBemrex8/view)
+
 ## Talks 
 
 Below are materials from the conference talks about Trusted Types:
