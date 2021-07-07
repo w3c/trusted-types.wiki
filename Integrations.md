@@ -9,6 +9,7 @@ Here we list the open source projects we know of that already integrate with Tru
 * [Karma](http://karma-runner.github.io/latest/index.html): Supported in 4.4.0 - [Pull request](https://github.com/karma-runner/karma/pull/3360)
 * [Karma-jasmine-html-reporter](https://github.com/dfederm/karma-jasmine-html-reporter): [PR](https://github.com/dfederm/karma-jasmine-html-reporter/pull/32)
 * [Visual Studio Code](https://github.com/microsoft/vscode): [bug](https://github.com/microsoft/vscode/issues/103699)
+* [FAST](https://fast.design): Use `DOM.setHTMLPolicy` from `@microsoft/fast-element` - [documentation](https://www.fast.design/docs/fast-element/declaring-templates#understanding-bindings)
 * [Closure library](https://github.com/google/closure-library): Compile with `--define goog.TRUSTED_TYPES_POLICY_NAME=myPolicyName`  to enable the support. [Commits](https://github.com/google/closure-library/search?q=trusted_types&unscoped_q=trusted_types&type=Commits)
 * [Safe Pug templates](https://www.npmjs.com/package/pug-plugin-trusted-types)
 * TypeScript type annotations via [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/trusted-types). Use via `npm install --save @types/trusted-types`
