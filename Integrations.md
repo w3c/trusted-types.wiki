@@ -18,10 +18,10 @@ Here we list the open source projects we know of that already integrate with Tru
 
 * [React](https://reactjs.org/): 
    - [x] React doesn't cause Trusted Types violations.
-   - [x] Support for Trusted Types values in [dangerouslySetInnerHTML](https://reactjs.org/docs/dom-elements.html#dangerouslysetinnerhtml)
-   - [ ] Support for interpolating Trusted Types values to node attributes. Currently behind `enableTrustedTypesIntegration` flag (https://github.com/facebook/react/pull/16157), plan to make this behavior the default (https://github.com/facebook/react/pull/19588)
+   - [x] Support for Trusted Types values in [dangerouslySetInnerHTML](https://reactjs.org/docs/dom-elements.html#dangerouslysetinnerhtml).
+   - [ ] Support for interpolating Trusted Types values to node attributes. Currently behind `enableTrustedTypesIntegration` flag (https://github.com/facebook/react/pull/16157), plan to make this behavior the default (https://github.com/facebook/react/pull/19588).
 
-  To compile react with `enableTrustedTypesIntegration` enabled: 
+  To compile react with `enableTrustedTypesIntegration` enabled:
    1.  [Clone & setup](https://reactjs.org/docs/how-to-contribute.html#development-workflow) React
    2. `enableTrustedTypesIntegration = true` in `ReactFeatureFlags.js`
    3. `yarn build react/index,react-dom/index --type=UMD`
