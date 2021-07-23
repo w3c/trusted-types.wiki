@@ -1,7 +1,7 @@
 ## Documents
 
 * [Trusted Types - mid 2021 report](https://docs.google.com/document/d/1m91JZWKAGOR3jQoicMVE9Ydcq79gM2BetcRIBemrex8/view)
-
+* [Adopting Trusted Types in Production Web Frameworks to Prevent DOM-Based Cross-Site Scripting: A Case Study](https://research.google/pubs/pub50513/)
 ## Talks 
 
 Below are materials from the conference talks about Trusted Types:
