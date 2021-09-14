@@ -2,18 +2,23 @@ Here we list the open source projects we know of that already integrate with Tru
 
 ## Complete
 
-* [lit-html](https://lit-html.polymer-project.org/): Supported in [1.3.0](https://lit-html.polymer-project.org/guide/release-notes/1.3.0.html). Uses `lit-html` as a policy name.
-* [Polymer](https://github.com/Polymer/polymer/): [Issue](https://github.com/Polymer/polymer/issues/5648)
-* [Angular](https://angular.io/): Support launched in version 12.1.1 - [docs](https://angular.io/guide/security#enforcing-trusted-types).
-* [webpack](https://webpack.js.org/): Supported in Webpack 5 - use [output.trustedTypes](https://webpack.js.org/configuration/output/#outputtrustedtypes) config option.
-* [DOMPurify](https://github.com/cure53/DOMPurify): Supported in 2.0.0 - [Pull request](https://github.com/cure53/DOMPurify/pull/310). Use `RETURN_TRUSTED_TYPE` config setting. 
-* [Karma](http://karma-runner.github.io/latest/index.html): Supported in 4.4.0 - [Pull request](https://github.com/karma-runner/karma/pull/3360)
-* [Karma-jasmine-html-reporter](https://github.com/dfederm/karma-jasmine-html-reporter): [PR](https://github.com/dfederm/karma-jasmine-html-reporter/pull/32)
-* [Visual Studio Code](https://github.com/microsoft/vscode): [bug](https://github.com/microsoft/vscode/issues/103699)
-* [FAST](https://fast.design): Use `DOM.setHTMLPolicy` from `@microsoft/fast-element` - [documentation](https://www.fast.design/docs/fast-element/declaring-templates#understanding-bindings)
-* [Closure library](https://github.com/google/closure-library): Compile with `--define goog.TRUSTED_TYPES_POLICY_NAME=myPolicyName`  to enable the support. [Commits](https://github.com/google/closure-library/search?q=trusted_types&unscoped_q=trusted_types&type=Commits)
-* [Safe Pug templates](https://www.npmjs.com/package/pug-plugin-trusted-types)
-* [emscripten](https://github.com/emscripten-core/emscripten): [PR](https://github.com/emscripten-core/emscripten/pull/14962)
+| Project | Version | Policy name | Notes | Links
+|---|---|---|--|--|
+| [lit-html](https://lit-html.polymer-project.org/)| [1.3.0](https://lit-html.polymer-project.org/guide/release-notes/1.3.0.html) | `lit-html`
+| [Polymer](https://github.com/Polymer/polymer/) | | `polymer-html-literal`| | [Issue](https://github.com/Polymer/polymer/issues/5648)
+| [Angular](https://angular.io/) | 12.1.1 |`angular`, `angular#unsafe-bypass`, `angular#unsafe-jit`, `angular#bundler`|  | [docs](https://angular.io/guide/security#enforcing-trusted-types), [whitepaper](https://research.google/pubs/pub50513/)
+| [webpack](https://webpack.js.org/) | 5.37.0 | Defined in `output.uniqueName` |  Use [output.trustedTypes](https://webpack.js.org/configuration/output/#outputtrustedtypes) config option.
+| [DOMPurify](https://github.com/cure53/DOMPurify) |2.0.0 | `dompurify` with optional suffix | Use `RETURN_TRUSTED_TYPE` config setting | [PR](https://github.com/cure53/DOMPurify/pull/310) 
+| [Karma](http://karma-runner.github.io/latest/index.html) |4.4.0 | `karma`| | [PR](https://github.com/karma-runner/karma/pull/3360)
+| [Karma-jasmine-html-reporter](https://github.com/dfederm/karma-jasmine-html-reporter)|1.4.2 | `karma-jasmine-html-reporter` | | [PR](https://github.com/dfederm/karma-jasmine-html-reporter/pull/32)
+| [Visual Studio Code](https://github.com/microsoft/vscode) / [Monaco Editor](https://microsoft.github.io/monaco-editor/) | |  | | [Issue](https://github.com/microsoft/vscode/issues/103699)
+| [CodeMirror](https://github.com/codemirror/CodeMirror/) | | n/a (no violating code) | | [PR](https://github.com/codemirror/CodeMirror/pull/6747)
+| [FAST](https://fast.design) | | User-created | Pass a policy through `DOM.setHTMLPolicy` from `@microsoft/fast-element` | [Documentation](https://www.fast.design/docs/fast-element/declaring-templates#understanding-bindings)
+| [safevalues](https://github.com/google/safevalues) | | `google#safe` 
+| [Closure library](https://github.com/google/closure-library) | | `goog#html`, `goog#base`, `goog#base#devonly#eval` | Policy name configurable with `--define goog.TRUSTED_TYPES_POLICY_NAME=foo` | [Commits](https://github.com/google/closure-library/search?q=trusted_types&unscoped_q=trusted_types&type=Commits)
+| [Safe Pug templates](https://www.npmjs.com/package/pug-plugin-trusted-types) 
+| [emscripten](https://github.com/emscripten-core/emscripten) | | `emscripten#workerPolicy1`, `emscripten#workerPolicy2`, `emscripten#workerPolicy3` | Use `TRUSTED_TYPES=1` setting| [PR](https://github.com/emscripten-core/emscripten/pull/14962)
+
 * TypeScript type annotations via [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/trusted-types). Use via `npm install --save @types/trusted-types`
 
 
