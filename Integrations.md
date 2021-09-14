@@ -13,6 +13,7 @@ Here we list the open source projects we know of that already integrate with Tru
 * [FAST](https://fast.design): Use `DOM.setHTMLPolicy` from `@microsoft/fast-element` - [documentation](https://www.fast.design/docs/fast-element/declaring-templates#understanding-bindings)
 * [Closure library](https://github.com/google/closure-library): Compile with `--define goog.TRUSTED_TYPES_POLICY_NAME=myPolicyName`  to enable the support. [Commits](https://github.com/google/closure-library/search?q=trusted_types&unscoped_q=trusted_types&type=Commits)
 * [Safe Pug templates](https://www.npmjs.com/package/pug-plugin-trusted-types)
+* [emscripten](https://github.com/emscripten-core/emscripten): [PR](https://github.com/emscripten-core/emscripten/pull/14962)
 * TypeScript type annotations via [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/trusted-types). Use via `npm install --save @types/trusted-types`
 
 
