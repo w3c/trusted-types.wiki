@@ -4,6 +4,7 @@ Here we list the open source projects we know of that already integrate with Tru
 
 | Project | Version | Policy name | Notes | Links
 |---|---|---|--|--|
+| [jQuery](https://jquery.com/)| 4.0.0 | n/a (no violating code) | jQuery accepts Trusted Types objects in functions that modify HTML (e.g. `.html()`) | [Issue](https://github.com/jquery/jquery/issues/4409)
 | [lit-html](https://lit-html.polymer-project.org/)| [1.3.0](https://lit-html.polymer-project.org/guide/release-notes/1.3.0.html) | `lit-html`
 | [Polymer](https://github.com/Polymer/polymer/) | | `polymer-html-literal`| | [Issue](https://github.com/Polymer/polymer/issues/5648)
 | [Angular](https://angular.io/) | 12.1.1 |`angular`, `angular#unsafe-bypass`, `angular#unsafe-jit`, `angular#bundler`|  | [docs](https://angular.io/guide/security#enforcing-trusted-types), [whitepaper](https://research.google/pubs/pub50513/)
