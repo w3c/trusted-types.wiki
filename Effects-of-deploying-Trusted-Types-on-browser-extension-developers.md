@@ -68,7 +68,7 @@ extension violates the restrictions that the website set in its CSP. When this
 happens, you will see an error message similar to the following in the browser
 console:
 
-![Trusted Types violation](https://i.ibb.co/6Y5JWgq/tt-violation.png)
+![Trusted Types violation](https://i.ibb.co/6Y5JWgq/tt-violation.png#1)
 
 ## How can I prevent breakages?
 
