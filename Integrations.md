@@ -37,7 +37,6 @@ Here we list the open source projects we know of that already integrate with Tru
    2. `enableTrustedTypesIntegration = true` in `ReactFeatureFlags.js`
    3. `yarn build react/index,react-dom/index --type=UMD`
 
-* [jQuery](https://jquery.com): [bug](https://github.com/jquery/jquery/issues/4409)
 * [VueJS](https://vuejs.org/): [Pull request](https://github.com/vuejs/core/pull/10844)
 * [Next.js](https://nextjs.org/): [bug](https://github.com/vercel/next.js/issues/13228)
 
