@@ -17,6 +17,8 @@ Here we list the open source projects we know of that already integrate with Tru
 | [Karma-jasmine-html-reporter](https://github.com/dfederm/karma-jasmine-html-reporter)|1.4.2 | `karma-jasmine-html-reporter` | | [PR](https://github.com/dfederm/karma-jasmine-html-reporter/pull/32)
 | [lit-html](https://lit-html.polymer-project.org/)| [1.3.0](https://lit-html.polymer-project.org/guide/release-notes/1.3.0.html) | `lit-html`
 | [Polymer](https://github.com/Polymer/polymer/) | | `polymer-html-literal`| | [Issue](https://github.com/Polymer/polymer/issues/5648)
+[React](https://react.dev/) | [19.3.0](https://github.com/facebook/react/releases/tag/v19.3.0) | n/a (no violating code) | Preserves Trusted Types objects passed to `dangerouslySetInnerHTML` and HTML/SVG/URL attributes | [PR](https://github.com/facebook/react/pull/35816)
+ | [Safe Pug templates](https://www.npmjs.com/package/pug-plugin-trusted-types)
 | [Safe Pug templates](https://www.npmjs.com/package/pug-plugin-trusted-types) 
 | [safevalues](https://github.com/google/safevalues) | | `google#safe` 
 | [Visual Studio Code](https://github.com/microsoft/vscode) / [Monaco Editor](https://microsoft.github.io/monaco-editor/) | |  | | [Issue](https://github.com/microsoft/vscode/issues/103699)
@@ -26,16 +28,6 @@ Here we list the open source projects we know of that already integrate with Tru
 
 
 ## In progress
-
-* [React](https://reactjs.org/): 
-   - [x] React doesn't cause Trusted Types violations.
-   - [x] Support for Trusted Types values in [dangerouslySetInnerHTML](https://reactjs.org/docs/dom-elements.html#dangerouslysetinnerhtml).
-   - [ ] Support for interpolating Trusted Types values to node attributes. Currently behind `enableTrustedTypesIntegration` flag (https://github.com/facebook/react/pull/16157), plan to make this behavior the default (https://github.com/facebook/react/pull/19588).
-
-  To compile react with `enableTrustedTypesIntegration` enabled:
-   1.  [Clone & setup](https://reactjs.org/docs/how-to-contribute.html#development-workflow) React
-   2. `enableTrustedTypesIntegration = true` in `ReactFeatureFlags.js`
-   3. `yarn build react/index,react-dom/index --type=UMD`
 
 * [VueJS](https://vuejs.org/): [Pull request](https://github.com/vuejs/core/pull/10844)
 * [Next.js](https://nextjs.org/): [bug](https://github.com/vercel/next.js/issues/13228)
